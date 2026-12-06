@@ -1,4 +1,4 @@
-# Universal Invariant Verification Playbook
+# Universal Invariant (rules) Verification Playbook
 
 A cross-agent playbook (`SKILL.md` + `AGENTS.md`) built on the open [Agent Skills](https://agentskills.io) standard. Before writing implementation code, it interviews you to uncover **invariants** (rules that must always hold true regardless of input or event order), routes your project to the best property-testing, schema-testing, or model-checking tool for its stack, installs only that project's local dependency, exposes a single standard `verify` command, and enforces strict anti-cheating guardrails.
 
