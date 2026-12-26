@@ -71,9 +71,13 @@ agent-verification-playbook/
 └── skills/
     └── invariant-verification/
         ├── SKILL.md                                 # Core 4-stage workflow & anti-cheating guardrails
-        └── references/
-            ├── language-routing.md                  # Stack-to-tool mapping & standard verify conventions
-            └── grill-questions.md                   # Domain question bank with recommended defaults
+        ├── references/
+        │   ├── language-routing.md                  # Stack-to-tool mapping & standard verify conventions
+        │   └── grill-questions.md                   # Domain question bank with recommended defaults
+        └── templates/
+            ├── python/                              # justfile + lefthook.yml (just verify -> pytest)
+            ├── typescript/                          # justfile + lefthook.yml (just verify -> vitest)
+            └── go/                                  # justfile + lefthook.yml (just verify -> go test)
 ```
 
 * **`AGENTS.md`:** A compact policy file you can drop into any repository root so your agent automatically loads the `invariant-verification` skill on non-trivial changes without bloating context tokens.

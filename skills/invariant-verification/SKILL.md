@@ -23,7 +23,7 @@ Follow these four stages in order. Never skip directly to implementation on non-
 ## Stage 3: Project-Local Setup & Standard Command
 
 1. Install **only** the selected verification library for this project's stack into the project's local manifest/lockfile.
-2. Add or update a single standard verification target (such as `verify` in `Makefile`, `Taskfile.yml`, `justfile`, or `package.json`) that runs the verification suite deterministically.
+2. Add or update a single standard verification target (such as `verify` in `Makefile`, `Taskfile.yml`, `justfile`, or `package.json`) that runs the verification suite deterministically. If a matching scaffold template exists (see Output & Scaffold), prefer scaffolding from it.
 3. Document that exact command in `README.md` so both human operators and sandboxed agents can run it cleanly without shell chaining.
 
 ## Stage 4: Verification Execution Gate & Anti-Cheating Rules
@@ -35,3 +35,16 @@ Follow these four stages in order. Never skip directly to implementation on non-
    - Never delete, relax, or comment out an invariant check or assertion to make tests pass without asking the user first.
    - Never drastically cut sample counts or disable shrinking just to speed up a failing run; if runtime is slow, report the bottleneck and ask how to bound it.
    - Report the exact `verify` command run, any seed or counterexample found, and what code changed.
+
+## Output & Scaffold
+
+Once the interview finishes and the stack is picked (e.g., Python, TypeScript, Go), scaffold the verification gate:
+
+1. Copy `templates/<lang>/justfile` and `templates/<lang>/lefthook.yml` into the project root. If either file already exists, merge the `verify` recipe / pre-commit hook instead of overwriting, or ask the user first.
+2. Append the check rule to the project's `AGENTS.md` (create it if missing):
+
+   > Run `just verify` before declaring any change complete. Never weaken, skip, or delete an assertion to make it pass.
+
+3. Run `lefthook install` to activate the pre-commit hook. If `lefthook` is missing, add it as a project-local dev dependency (see Stage 3).
+
+Templates available for Python, TypeScript, and Go. For other stacks, follow Stage 3 to wire the project's existing task runner instead.
