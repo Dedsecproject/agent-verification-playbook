@@ -1,2 +1,11 @@
-verify:
+verify: lint typecheck test
+
+lint:
+    test -z "$(gofmt -l .)"
+    go vet ./...
+
+typecheck:
+    go build ./...
+
+test:
     go test -v ./...

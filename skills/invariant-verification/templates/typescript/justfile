@@ -1,2 +1,10 @@
-verify:
+verify: lint typecheck test
+
+lint:
+    pnpm exec eslint .
+
+typecheck:
+    pnpm exec tsc --noEmit
+
+test:
     pnpm exec vitest run

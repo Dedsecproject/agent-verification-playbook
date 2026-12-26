@@ -75,9 +75,9 @@ agent-verification-playbook/
         │   ├── language-routing.md                  # Stack-to-tool mapping & standard verify conventions
         │   └── grill-questions.md                   # Domain question bank with recommended defaults
         └── templates/
-            ├── python/                              # justfile + lefthook.yml (just verify -> pytest)
-            ├── typescript/                          # justfile + lefthook.yml (just verify -> vitest)
-            └── go/                                  # justfile + lefthook.yml (just verify -> go test)
+            ├── python/                              # justfile + lefthook.yml (just verify -> ruff + mypy + pytest)
+            ├── typescript/                          # justfile + lefthook.yml (just verify -> eslint + tsc + vitest)
+            └── go/                                  # justfile + lefthook.yml (just verify -> gofmt/vet + build + test)
 ```
 
 * **`AGENTS.md`:** A compact policy file you can drop into any repository root so your agent automatically loads the `invariant-verification` skill on non-trivial changes without bloating context tokens.
@@ -103,7 +103,7 @@ Once invariants are confirmed, the agent reads `references/language-routing.md` 
 
 ### Stage 3: Project-Local Setup & Standard `verify` Command
 1. **Zero Cross-Project Bloat:** The agent installs **only** the verification library required for that specific project (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, etc.).
-2. **Single Entry Point:** It wires a single `verify` target into your project's task runner (`Makefile`, `Taskfile.yml`, `justfile`, or `package.json`) and documents that command in the project's `README.md`.
+2. **Single Entry Point:** It wires a single `verify` target into your project's task runner (`Makefile`, `Taskfile.yml`, `justfile`, or `package.json`) that runs **lint + typecheck + test** (the bundled `justfile` templates chain `lint`, `typecheck`, and `test` recipes) and documents that command in the project's `README.md`.
 
 ### Stage 4: Verification Gate & Anti-Cheating Guardrails
 1. The agent writes property, schema, policy, or model tests encoding every confirmed invariant.
@@ -223,6 +223,21 @@ git -C ~/.config/agent-verification-playbook pull
        }
      }
      ```
+
+3. **Gate commits with Lefthook (matches the default templates):** copy `templates/<lang>/lefthook.yml` into the project root and install the hook:
+
+   ```yaml
+   pre-commit:
+     commands:
+       verify:
+         run: just verify
+   ```
+
+   ```bash
+   lefthook install
+   ```
+
+   Ensure the stack's tooling is available locally (`ruff` + `mypy` + `pytest`, or `eslint` + `typescript` + `vitest`, or Go's toolchain) so `just verify` fails on lint, type, or test errors before the commit lands.
 
 ---
 

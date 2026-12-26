@@ -47,4 +47,4 @@ Once the interview finishes and the stack is picked (e.g., Python, TypeScript, G
 
 3. Run `lefthook install` to activate the pre-commit hook. If `lefthook` is missing, add it as a project-local dev dependency (see Stage 3).
 
-Templates available for Python, TypeScript, and Go. For other stacks, follow Stage 3 to wire the project's existing task runner instead.
+Each template's `verify` recipe chains `lint`, `typecheck`, and `test` (e.g. `ruff` + `mypy` + `pytest`), so the lefthook pre-commit hook catches style, type, and test failures before the commit. Templates are available for Python, TypeScript, and Go. For other stacks, follow Stage 3 to wire the project's existing task runner instead.

@@ -1,2 +1,10 @@
-verify:
+verify: lint typecheck test
+
+lint:
+    ruff check .
+
+typecheck:
+    mypy .
+
+test:
     pytest -v
